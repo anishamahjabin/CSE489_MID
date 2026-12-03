@@ -1,0 +1,87 @@
+AI USAGE LOG - CSE489 Lab Exam (Smart Geo-Tagged Landmarks v5)
+==============================================================
+
+Tool: Claude Code (Anthropic), running in VS Code on the student's machine.
+The student wrote a detailed prompt (requirements, tech stack, phases, rules)
+and the AI generated the code phase by phase, compiling after each phase
+(./gradlew assembleDebug) and committing only when the build passed.
+
+Verification available to the AI: compiling the project and running Android
+Lint (no lint errors). It could NOT run an emulator or a device, so NOTHING
+below has been tested at runtime unless the student's review section says so.
+
+Important: the API server (labs.anontech.info) refused/timed out all
+connections during the whole session (checked from this PC and from an
+external fetch service). So Phase 0 (probing the API with curl) could not be
+done, and no real API response was ever seen.
+
+
+Phase 0 - API probe
+  Planned: curl get_landmarks, visit/job_status on one test landmark,
+  create/delete/restore on a "TEST_DELETE_ME" landmark.
+  Result: not possible, the server was unreachable. No data was created or
+  changed on the server.
+  Assumptions made instead (all UNVERIFIED):
+   - get_landmarks returns an array (or an object wrapping an array)
+   - image is a full URL or a path relative to /cse489/exm3/
+   - create_landmark multipart fields: title, lat, lon, image
+   - delete/restore take "id" (the app also sends "landmark_id", as form
+     fields first and as JSON if the server answers 400/422)
+   - distance / avg_distance are in metres
+   - soft-deleted items are either left out of get_landmarks or marked with
+     deleted / is_deleted / deleted_at / status="deleted"
+
+Phase 1 - Gradle, Room, Retrofit, repository
+  AI generated: Gradle files (AGP 9.4.1, KSP, version catalog), DTOs,
+  ApiService/ApiClient (key interceptor, lenient parsing, ApiException), Room
+  entities/DAOs/database, LandmarkRepository, ServiceLocator, NetworkMonitor.
+  Verified: build passes. Untested: real API parsing.
+
+Phase 2 - Navigation shell and Landmarks tab
+  AI generated: MainActivity (toolbar, offline banner, bottom navigation with 4
+  tabs), nav graph, Landmarks list with sort, min-score filter, pull-to-refresh.
+  Verified: build passes. Untested: UI on a device.
+
+Phase 3 - Visit + WorkManager
+  AI generated: LocationHelper (getCurrentLocation), VisitHelper (runtime
+  permission + queue visit), VisitSyncWorker (flush QUEUED, poll PENDING,
+  retry/backoff rules), SyncScheduler (unique work, CONNECTED constraint,
+  exponential backoff), show-once visit results in MainActivity.
+  Verified: build passes. Untested: GPS, polling timing, behaviour after the
+  app is killed, real job_status responses.
+
+Phase 4 - Map
+  AI generated: osmdroid MapFragment centred on Bangladesh, red-yellow-green
+  marker colours normalised by min/max score, legend, details dialog with Visit.
+  Verified: build passes. Untested: tile loading, marker colours on screen.
+
+Phase 5 - Activity tab
+  AI generated: visit history list (newest first) with time, distance or status.
+  Verified: build passes. Untested on device.
+
+Phase 6 - Add/View tab
+  AI generated: form with GPS auto-fill, Photo Picker, image resize/compress,
+  multipart upload; Delete (with confirm) and Restore lists using a local
+  isDeleted flag; cache merge that keeps locally deleted rows.
+  Verified: build passes. Untested: upload, delete, restore against the server.
+
+Phase 7 - Offline and error hardening
+  AI generated: offline-friendly pull-to-refresh, "API key missing" dialog,
+  readable messages for 403 / 404 / 5xx / timeout / no internet.
+  Verified: build + lint pass.
+
+Phase 8 - Documentation
+  AI generated: README.txt and this file. The student should check every
+  statement in them against their own testing.
+
+Known limitations noticed by the AI:
+  - If a visit POST reaches the server but the response is lost (timeout), the
+    worker retries it, which could create a duplicate visit on the server.
+  - Map tiles and images are only available offline after being viewed online.
+  - Add/delete/restore are online-only (not queued).
+
+
+Student review and contribution
+-------------------------------
+[PLACEHOLDER - to be written by the student: what you reviewed, tested,
+changed or fixed yourself, and what you learned.]
