@@ -38,11 +38,13 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
         setSupportActionBar(binding.toolbar)
 
-        // Edge-to-edge: keep content below the status bar and above the keyboard.
+        // Edge-to-edge: the green toolbar extends under the status bar (so the white status
+        // icons stay readable) and the content stays above the keyboard.
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
-            view.updatePadding(left = bars.left, top = bars.top, right = bars.right, bottom = ime.bottom)
+            view.updatePadding(left = bars.left, right = bars.right, bottom = ime.bottom)
+            binding.toolbar.updatePadding(top = bars.top)
             insets
         }
 

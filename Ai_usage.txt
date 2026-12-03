@@ -82,6 +82,16 @@ After Phase 8 - key handling and GitHub
   student's GitHub repo and removed GitHub's auto-generated README.md so the
   root matches the required structure.
 
+Emulator smoke test (Android 13 emulator, done by the AI)
+  Checked: app installs and launches without crashing; the 4 bottom tabs
+  switch correctly; the map opens centred on Bangladesh and tiles load; the
+  Add/View form auto-fills latitude/longitude from a mock GPS fix; the
+  Landmarks empty state shows; pull-to-refresh while the API server was down
+  shows a "timeout" error dialog instead of crashing. Fixed: status bar area
+  was white with white icons (toolbar now extends under the status bar).
+  NOT checked (API server still unreachable): loading real landmarks, marker
+  colours, visits/job polling, upload, delete/restore, the 403 message.
+
 Known limitations noticed by the AI:
   - If a visit POST reaches the server but the response is lost (timeout), the
     worker retries it, which could create a duplicate visit on the server.
