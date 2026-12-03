@@ -1,3 +1,12 @@
 <resources>
     <string name="app_name">Smart Landmarks</string>
+    <string name="tab_map">Map</string>
+    <string name="tab_landmarks">Landmarks</string>
+    <string name="tab_activity">Activity</string>
+    <string name="tab_add_view">Add/View</string>
+    <string name="offline_banner">Offline: showing cached data. Visits will sync automatically.</string>
+    <string name="visit">Visit</string>
+    <string name="min_score">Min score</string>
+    <string name="no_landmarks">No landmarks to show.\nPull down to refresh.</string>
+    <string name="no_visits">No visits yet.\nTap Visit on a landmark to start.</string>
 </resources>

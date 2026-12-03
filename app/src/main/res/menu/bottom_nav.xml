@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Item ids match the destination ids in nav_graph.xml so NavigationUI can switch tabs. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/mapFragment" android:icon="@drawable/ic_tab_map" android:title="@string/tab_map" />
+    <item android:id="@+id/landmarksFragment" android:icon="@drawable/ic_tab_list" android:title="@string/tab_landmarks" />
+    <item android:id="@+id/activityFragment" android:icon="@drawable/ic_tab_history" android:title="@string/tab_activity" />
+    <item android:id="@+id/addViewFragment" android:icon="@drawable/ic_tab_add" android:title="@string/tab_add_view" />
+</menu>
