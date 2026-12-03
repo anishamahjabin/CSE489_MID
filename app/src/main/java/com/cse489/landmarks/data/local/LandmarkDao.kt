@@ -34,13 +34,19 @@ interface LandmarkDao {
 
     /**
      * Replaces the whole cache in ONE transaction (observers never see an empty table).
-     * Locally deleted rows that the server no longer returns are kept, so they can be restored.
+     *  - rows we deleted locally stay deleted, even if the server still lists them
+     *  - locally deleted rows the server no longer returns are kept, so they can be restored
+     *  - anything else the server no longer returns is removed (data changed on the server)
      */
     @Transaction
     suspend fun replaceAll(fromServer: List<LandmarkEntity>) {
+        val localDeleted = getDeleted()
+        val deletedIds = localDeleted.map { it.id }.toSet()
         val serverIds = fromServer.map { it.id }.toSet()
-        val keepDeleted = getDeleted().filter { it.id !in serverIds }
+
+        val merged = fromServer.map { if (it.id in deletedIds) it.copy(isDeleted = true) else it }
+        val keepDeleted = localDeleted.filter { it.id !in serverIds }
         clear()
-        insertAll(fromServer + keepDeleted)
+        insertAll(merged + keepDeleted)
     }
 }

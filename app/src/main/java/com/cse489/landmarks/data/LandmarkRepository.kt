@@ -92,7 +92,7 @@ class LandmarkRepository(
 
     private fun LandmarkDto.toEntity(): LandmarkEntity? {
         val safeId = id ?: return null
-        // If the server marks it deleted, or we deleted it locally, keep it hidden.
+        // If the server marks it deleted, hide it (LandmarkDao.replaceAll also keeps local deletes).
         val serverSaysDeleted = isServerDeleted()
         return LandmarkEntity(
             id = safeId,
