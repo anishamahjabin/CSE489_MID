@@ -58,7 +58,13 @@ class MainViewModel : ViewModel() {
         }
     }
 
-    fun markResultShown(localId: Long) = viewModelScope.launch {
-        repository.markResultShown(localId)
+    // In-memory guard: Room may emit the same row again before the "shown" update is saved.
+    private val handledResultIds = mutableSetOf<Long>()
+
+    /** Returns true only the first time for a visit, and persists resultShown = 1. */
+    fun consumeResult(localId: Long): Boolean {
+        if (!handledResultIds.add(localId)) return false
+        viewModelScope.launch { repository.markResultShown(localId) }
+        return true
     }
 }

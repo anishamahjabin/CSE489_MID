@@ -12,9 +12,9 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.cse489.landmarks.data.local.LandmarkEntity
 import com.cse489.landmarks.databinding.FragmentLandmarksBinding
 import com.cse489.landmarks.ui.common.UiEvent
+import com.cse489.landmarks.ui.common.VisitHelper
 import com.cse489.landmarks.util.showErrorDialog
 import com.cse489.landmarks.util.snackbar
 import kotlinx.coroutines.launch
@@ -25,7 +25,8 @@ class LandmarksFragment : Fragment() {
     private var _binding: FragmentLandmarksBinding? = null
     private val binding get() = _binding!!
     private val viewModel: LandmarksViewModel by viewModels()
-    private val adapter = LandmarkAdapter(onVisit = ::onVisitClicked)
+    private val visitHelper = VisitHelper(this) // registers the location-permission launcher
+    private val adapter = LandmarkAdapter(onVisit = { visitHelper.visit(it) })
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentLandmarksBinding.inflate(inflater, container, false)
@@ -71,11 +72,6 @@ class LandmarksFragment : Fragment() {
                 }
             }
         }
-    }
-
-    private fun onVisitClicked(landmark: LandmarkEntity) {
-        // Wired to the visit flow in Phase 3.
-        binding.root.snackbar("Visit: ${landmark.title}")
     }
 
     override fun onDestroyView() {

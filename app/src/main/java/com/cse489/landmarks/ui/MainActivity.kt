@@ -16,8 +16,10 @@ import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.setupActionBarWithNavController
 import androidx.navigation.ui.setupWithNavController
 import com.cse489.landmarks.R
+import com.cse489.landmarks.data.local.VisitEntity
 import com.cse489.landmarks.databinding.ActivityMainBinding
 import com.cse489.landmarks.ui.common.UiEvent
+import com.cse489.landmarks.util.Formatters
 import com.cse489.landmarks.util.showErrorDialog
 import com.cse489.landmarks.util.snackbar
 import kotlinx.coroutines.launch
@@ -62,6 +64,12 @@ class MainActivity : AppCompatActivity() {
                 launch {
                     viewModel.isOnline.collect { online -> binding.offlineBanner.isVisible = !online }
                 }
+                // Visit results written by the worker: show each one exactly once.
+                launch {
+                    viewModel.unshownResults.collect { results ->
+                        results.forEach { showVisitResult(it) }
+                    }
+                }
                 // General messages from the first load / reconnect refresh
                 launch {
                     viewModel.events.collect { event ->
@@ -72,6 +80,20 @@ class MainActivity : AppCompatActivity() {
                     }
                 }
             }
+        }
+    }
+
+    private fun showVisitResult(visit: VisitEntity) {
+        if (!viewModel.consumeResult(visit.localId)) return // already shown
+        if (visit.status == VisitEntity.STATUS_DONE) {
+            binding.navHost.snackbar(
+                "Visit to ${visit.landmarkTitle} complete. Distance: ${Formatters.distance(visit.distance)}"
+            )
+        } else {
+            showErrorDialog(
+                visit.errorMessage ?: "The visit could not be completed.",
+                "Visit to ${visit.landmarkTitle} failed"
+            )
         }
     }
 }
