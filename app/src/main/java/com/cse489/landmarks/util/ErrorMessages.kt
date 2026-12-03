@@ -12,7 +12,7 @@ import java.net.UnknownHostException
 fun Throwable.toUserMessage(): String = when (this) {
     is ApiException -> when {
         isInvalidKey -> if (ApiConfig.isKeyMissing) {
-            "No API key set. Put your key in ApiConfig.API_KEY and rebuild."
+            "No API key set. Add landmark.apiKey=YOUR_KEY to local.properties and rebuild."
         } else {
             "Your API key is invalid or expired (HTTP 403)."
         }

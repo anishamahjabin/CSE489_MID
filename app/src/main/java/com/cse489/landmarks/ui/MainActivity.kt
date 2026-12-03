@@ -60,8 +60,8 @@ class MainActivity : AppCompatActivity() {
         // Friendly reminder for the developer/marker if the key placeholder was not replaced.
         if (savedInstanceState == null && ApiConfig.isKeyMissing) {
             showErrorDialog(
-                "ApiConfig.API_KEY still contains the placeholder. Set your key in " +
-                    "data/remote/ApiConfig.kt and rebuild. Requests will fail with HTTP 403.",
+                "No API key was built into the app. Add the line landmark.apiKey=YOUR_KEY " +
+                    "to local.properties and rebuild. Requests will fail with HTTP 403.",
                 "API key missing"
             )
         }

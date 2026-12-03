@@ -1,7 +1,17 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.ksp)
 }
+
+// The API key is read from local.properties (git-ignored), so it is never committed.
+// Add this line to local.properties:   landmark.apiKey=YOUR_KEY
+val localProps = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+val landmarkApiKey: String = localProps.getProperty("landmark.apiKey") ?: "PASTE_YOUR_KEY_HERE"
 
 android {
     namespace = "com.cse489.landmarks"
@@ -15,6 +25,8 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
+
+        buildConfigField("String", "API_KEY", "\"$landmarkApiKey\"")
     }
 
     buildTypes {
@@ -29,6 +41,7 @@ android {
     }
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
 }
 

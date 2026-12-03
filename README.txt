@@ -1,10 +1,13 @@
 SMART GEO-TAGGED LANDMARKS - CSE489 Lab Exam (v5)
 =================================================
 
-Before building: open app/src/main/java/com/cse489/landmarks/data/remote/ApiConfig.kt
-and replace "PASTE_YOUR_KEY_HERE" in ApiConfig.API_KEY with your personal key.
-This is the only place the key is used. If it is not set, the app shows an
-"API key missing" dialog and every request fails with HTTP 403.
+Before building: add your personal API key to local.properties (project root):
+    landmark.apiKey=YOUR_KEY
+Gradle copies it into BuildConfig.API_KEY, and ApiConfig.API_KEY
+(app/src/main/java/com/cse489/landmarks/data/remote/ApiConfig.kt) reads it from
+there. local.properties is git-ignored, so the key is never committed. If it is
+missing, the app shows an "API key missing" dialog and every request fails
+with HTTP 403.
 
 Build: open the project in Android Studio (or run ./gradlew assembleDebug).
 minSdk 26, targetSdk/compileSdk 37, AGP 9.4.1, Gradle 9.6.0.

@@ -74,6 +74,14 @@ Phase 8 - Documentation
   AI generated: README.txt and this file. The student should check every
   statement in them against their own testing.
 
+After Phase 8 - key handling and GitHub
+  At the student's request the AI moved the key out of source code: Gradle
+  reads landmark.apiKey from local.properties (git-ignored) into
+  BuildConfig.API_KEY, and ApiConfig.API_KEY reads that. The key is in the
+  built APK but in no committed file. The AI pushed the commits to the
+  student's GitHub repo and removed GitHub's auto-generated README.md so the
+  root matches the required structure.
+
 Known limitations noticed by the AI:
   - If a visit POST reaches the server but the response is lost (timeout), the
     worker retries it, which could create a duplicate visit on the server.

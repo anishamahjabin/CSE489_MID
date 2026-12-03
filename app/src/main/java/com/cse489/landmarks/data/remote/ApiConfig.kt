@@ -1,13 +1,16 @@
 package com.cse489.landmarks.data.remote
 
+import com.cse489.landmarks.BuildConfig
+
 /**
  * All API settings live here.
  *
- * API_KEY: paste your personal key here before building. It is the ONLY place the key exists.
- * It is never logged; it is attached to every request by the interceptor in ApiClient.
+ * API_KEY comes from BuildConfig, which Gradle fills from local.properties
+ * (line: landmark.apiKey=YOUR_KEY). local.properties is git-ignored, so the key is never
+ * committed. It is never logged; ApiClient's interceptor attaches it to every request.
  */
 object ApiConfig {
-    const val API_KEY = "PASTE_YOUR_KEY_HERE"
+    val API_KEY: String = BuildConfig.API_KEY
 
     /** Folder that contains api.php. Relative image paths are resolved against this. */
     const val BASE_URL = "https://labs.anontech.info/cse489/exm3/"
