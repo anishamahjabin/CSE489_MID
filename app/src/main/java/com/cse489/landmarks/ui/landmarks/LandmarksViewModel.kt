@@ -50,6 +50,12 @@ class LandmarksViewModel : ViewModel() {
 
     /** Pull-to-refresh. */
     fun refresh() = viewModelScope.launch {
+        // Offline: keep showing the cache and say so, instead of an error dialog.
+        if (!ServiceLocator.networkMonitor.checkNow()) {
+            _events.send(UiEvent.Success("Offline: showing cached landmarks"))
+            _refreshing.value = false
+            return@launch
+        }
         _refreshing.value = true
         try {
             repository.refreshLandmarks()

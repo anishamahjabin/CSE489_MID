@@ -17,6 +17,7 @@ import androidx.navigation.ui.setupActionBarWithNavController
 import androidx.navigation.ui.setupWithNavController
 import com.cse489.landmarks.R
 import com.cse489.landmarks.data.local.VisitEntity
+import com.cse489.landmarks.data.remote.ApiConfig
 import com.cse489.landmarks.databinding.ActivityMainBinding
 import com.cse489.landmarks.ui.common.UiEvent
 import com.cse489.landmarks.util.Formatters
@@ -55,6 +56,15 @@ class MainActivity : AppCompatActivity() {
         binding.bottomNav.setupWithNavController(navController)
 
         observeViewModel()
+
+        // Friendly reminder for the developer/marker if the key placeholder was not replaced.
+        if (savedInstanceState == null && ApiConfig.isKeyMissing) {
+            showErrorDialog(
+                "ApiConfig.API_KEY still contains the placeholder. Set your key in " +
+                    "data/remote/ApiConfig.kt and rebuild. Requests will fail with HTTP 403.",
+                "API key missing"
+            )
+        }
     }
 
     private fun observeViewModel() {
