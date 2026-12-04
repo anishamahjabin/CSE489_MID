@@ -10,6 +10,8 @@ class ApiException(
     val serverError: String?,
 ) : Exception("HTTP $httpCode ${serverError ?: ""}".trim()) {
 
-    val isInvalidKey: Boolean get() = httpCode == 403 || serverError == "invalid_or_expired_key"
+    // Per the API doc a bad key answers 403 {"error":"invalid_or_expired_key"}. Any other 403 (e.g.
+    // the web server's HTML "403 Forbidden" page) is a different refusal, not a key problem.
+    val isInvalidKey: Boolean get() = serverError == "invalid_or_expired_key"
     val isServerError: Boolean get() = httpCode >= 500
 }

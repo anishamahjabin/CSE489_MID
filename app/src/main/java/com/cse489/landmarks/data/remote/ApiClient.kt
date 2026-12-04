@@ -90,15 +90,14 @@ class ApiClient {
 
     /** POST create_landmark as multipart/form-data with a JPEG file. */
     suspend fun createLandmark(title: String, lat: Double, lon: Double, jpeg: ByteArray): JsonElement? {
-        val text = "text/plain".toMediaType()
         val imagePart = MultipartBody.Part.createFormData(
             "image", "landmark.jpg", jpeg.toRequestBody("image/jpeg".toMediaType())
         )
         return readJson(
             service.createLandmark(
-                title = title.toRequestBody(text),
-                lat = lat.toString().toRequestBody(text),
-                lon = lon.toString().toRequestBody(text),
+                title = MultipartBody.Part.createFormData("title", title),
+                lat = MultipartBody.Part.createFormData("lat", lat.toString()),
+                lon = MultipartBody.Part.createFormData("lon", lon.toString()),
                 image = imagePart,
             )
         )

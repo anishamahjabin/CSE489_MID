@@ -40,13 +40,18 @@ interface ApiService {
         @Query("action") action: String = "get_job_status",
     ): Response<ResponseBody>
 
-    /** Must be multipart/form-data, otherwise $_FILES is empty on the server. */
+    /**
+     * Must be multipart/form-data, otherwise $_FILES is empty on the server.
+     * All parts are prebuilt MultipartBody.Part values (plain form-data fields, like Postman's
+     * Body -> form-data). @Part("name") RequestBody would add a "Content-Transfer-Encoding: binary"
+     * header to each field, which the server's web firewall rejects with an nginx 403.
+     */
     @Multipart
     @POST("api.php")
     suspend fun createLandmark(
-        @Part("title") title: RequestBody,
-        @Part("lat") lat: RequestBody,
-        @Part("lon") lon: RequestBody,
+        @Part title: MultipartBody.Part,
+        @Part lat: MultipartBody.Part,
+        @Part lon: MultipartBody.Part,
         @Part image: MultipartBody.Part,
         @Query("action") action: String = "create_landmark",
     ): Response<ResponseBody>
