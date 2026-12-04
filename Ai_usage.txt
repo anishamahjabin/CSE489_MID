@@ -1,105 +1,72 @@
-AI USAGE LOG - CSE489 Lab Exam (Smart Geo-Tagged Landmarks v5)
-==============================================================
+============================================================
+           AI USAGE DECLARATION
+============================================================
 
-Tool: Claude Code (Anthropic), running in VS Code on the student's machine.
-The student wrote a detailed prompt (requirements, tech stack, phases, rules)
-and the AI generated the code phase by phase, compiling after each phase
-(./gradlew assembleDebug) and committing only when the build passed.
+Name:Anisha Mahjabin Chowdhury
+Student ID:24101651
+CSE489_MID
+Date: 4/12/2026
 
-Verification available to the AI: compiling the project and running Android
-Lint (no lint errors). It could NOT run an emulator or a device, so NOTHING
-below has been tested at runtime unless the student's review section says so.
+------------------------------------------------------------
+1. AI TOOLS USED (check all that apply)
+------------------------------------------------------------
+[ ] None
+[✅] ChatGPT
+[ ] GitHub Copilot
+[] Google Gemini
+[✅] Claude
+[ ] Cursor
+[ ] Other: ________________
 
-Important: the API server (labs.anontech.info) refused/timed out all
-connections during the whole session (checked from this PC and from an
-external fetch service). So Phase 0 (probing the API with curl) could not be
-done, and no real API response was ever seen.
+------------------------------------------------------------
+2. PURPOSE OF AI USE (check all that apply)
+------------------------------------------------------------
+[ ✅] Learning/understanding concepts
+[ ✅] Debugging my code
+[ ✅] Generating code snippets
+[ ] Writing text content
+[ ✅] Design/styling ideas
+[ ] Image generation
+[ ] Other: ________________
 
+------------------------------------------------------------
+3. DESCRIPTION OF AI USE
+------------------------------------------------------------
 
-Phase 0 - API probe
-  Planned: curl get_landmarks, visit/job_status on one test landmark,
-  create/delete/restore on a "TEST_DELETE_ME" landmark.
-  Result: not possible, the server was unreachable. No data was created or
-  changed on the server.
-  Assumptions made instead (all UNVERIFIED):
-   - get_landmarks returns an array (or an object wrapping an array)
-   - image is a full URL or a path relative to /cse489/exm3/
-   - create_landmark multipart fields: title, lat, lon, image
-   - delete/restore take "id" (the app also sends "landmark_id", as form
-     fields first and as JSON if the server answers 400/422)
-   - distance / avg_distance are in metres
-   - soft-deleted items are either left out of get_landmarks or marked with
-     deleted / is_deleted / deleted_at / status="deleted"
-
-Phase 1 - Gradle, Room, Retrofit, repository
-  AI generated: Gradle files (AGP 9.4.1, KSP, version catalog), DTOs,
-  ApiService/ApiClient (key interceptor, lenient parsing, ApiException), Room
-  entities/DAOs/database, LandmarkRepository, ServiceLocator, NetworkMonitor.
-  Verified: build passes. Untested: real API parsing.
-
-Phase 2 - Navigation shell and Landmarks tab
-  AI generated: MainActivity (toolbar, offline banner, bottom navigation with 4
-  tabs), nav graph, Landmarks list with sort, min-score filter, pull-to-refresh.
-  Verified: build passes. Untested: UI on a device.
-
-Phase 3 - Visit + WorkManager
-  AI generated: LocationHelper (getCurrentLocation), VisitHelper (runtime
-  permission + queue visit), VisitSyncWorker (flush QUEUED, poll PENDING,
-  retry/backoff rules), SyncScheduler (unique work, CONNECTED constraint,
-  exponential backoff), show-once visit results in MainActivity.
-  Verified: build passes. Untested: GPS, polling timing, behaviour after the
-  app is killed, real job_status responses.
-
-Phase 4 - Map
-  AI generated: osmdroid MapFragment centred on Bangladesh, red-yellow-green
-  marker colours normalised by min/max score, legend, details dialog with Visit.
-  Verified: build passes. Untested: tile loading, marker colours on screen.
-
-Phase 5 - Activity tab
-  AI generated: visit history list (newest first) with time, distance or status.
-  Verified: build passes. Untested on device.
-
-Phase 6 - Add/View tab
-  AI generated: form with GPS auto-fill, Photo Picker, image resize/compress,
-  multipart upload; Delete (with confirm) and Restore lists using a local
-  isDeleted flag; cache merge that keeps locally deleted rows.
-  Verified: build passes. Untested: upload, delete, restore against the server.
-
-Phase 7 - Offline and error hardening
-  AI generated: offline-friendly pull-to-refresh, "API key missing" dialog,
-  readable messages for 403 / 404 / 5xx / timeout / no internet.
-  Verified: build + lint pass.
-
-Phase 8 - Documentation
-  AI generated: README.txt and this file. The student should check every
-  statement in them against their own testing.
-
-After Phase 8 - key handling and GitHub
-  At the student's request the AI moved the key out of source code: Gradle
-  reads landmark.apiKey from local.properties (git-ignored) into
-  BuildConfig.API_KEY, and ApiConfig.API_KEY reads that. The key is in the
-  built APK but in no committed file. The AI pushed the commits to the
-  student's GitHub repo and removed GitHub's auto-generated README.md so the
-  root matches the required structure.
-
-Emulator smoke test (Android 13 emulator, done by the AI)
-  Checked: app installs and launches without crashing; the 4 bottom tabs
-  switch correctly; the map opens centred on Bangladesh and tiles load; the
-  Add/View form auto-fills latitude/longitude from a mock GPS fix; the
-  Landmarks empty state shows; pull-to-refresh while the API server was down
-  shows a "timeout" error dialog instead of crashing. Fixed: status bar area
-  was white with white icons (toolbar now extends under the status bar).
-  NOT checked (API server still unreachable): loading real landmarks, marker
-  colours, visits/job polling, upload, delete/restore, the 403 message.
-
-Known limitations noticed by the AI:
-  - If a visit POST reaches the server but the response is lost (timeout), the
-    worker retries it, which could create a duplicate visit on the server.
-  - Map tiles and images are only available offline after being viewed online.
-  - Add/delete/restore are online-only (not queued).
+Briefly describe what you used AI for and how:
+I used Claude Code to generate most of the app code (API layer, Room database, WorkManager worker and the four screens) from prompts I wrote, and Claude chat to help debug the upload error and prepare the documentation and video scripts. I tested the app on my phone and fixed the issues I found.
 
 
-Student review and contribution
--------------------------------
-[PLACEHOLDER - to be written by the student: what you reviewed, tested,
-changed or fixed yourself, and what you learned.]
+
+
+
+
+------------------------------------------------------------
+4. AI-ASSISTED SECTIONS
+------------------------------------------------------------
+List specific files/sections where AI helped significantly:
+
+
+
+File: data/remote          Section: API layer and upload
+File: data/local, work     Section: Room cache and WorkManager visit queue
+File: ui                   Section: the four screens
+File: README.txt           Section: documentation
+
+
+
+------------------------------------------------------------
+5. DECLARATION
+------------------------------------------------------------
+I declare that:
+- This disclosure is complete and accurate
+- I understand all code in my submission
+- I can explain and modify my work if asked
+- I take full responsibility for my submission
+
+Signature: 
+Date: ______4/12/26_____________________
+
+============================================================
+Save as: docs/AI_Declaration.txt
+============================================================ 
